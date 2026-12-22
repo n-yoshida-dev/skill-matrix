@@ -4,29 +4,7 @@
 静的サイトで見せる自分専用のツール。データはリポジトリ内の JSON（`data/`）、検証は Go の CLI と CI。
 **2026-09-23 に「公開する Web サービス」から絞り込んだ**（`logs/decisions.md`）。サーバ・DB・ログイン・非同期判定の実装は消さずに棚上げ中（`SPEC.md` §10）。
 
-## セッション開始時にすること
-
-1. **`HANDOFF.md` を読む** — 現在地と次の一手だけがここにある。ユーザーと合意した判断は `logs/decisions.md`、
-   設計判断の理由とハマりどころは `KNOWLEDGE.md`（設計・方針を提案する前、方針を変えたくなったときに読む）
-
-未完タスクは SessionStart フックが `TODO.md` から自動で提示する。
-セッションの区切りには **Claude が `apps-workflow:handoff` スキルを自分で呼んで**引き継ぎを書く。ユーザーに実行を頼まない
-（apps-workflow v1.4.2 でユーザー起動限定を外した。呼ぶ場面は `../CLAUDE.md`「開発ドキュメント」と同じ）。
-**ユーザー起動限定のまま残っているのは `/apps-workflow:pr-check` だけ**で、こちらは Claude からは呼べない。
-コミット前の検査は `apps-workflow:pr-flow` の手順どおりコマンドを直接回す（KNOWLEDGE.md 2026-09-14 / 2026-09-18）。
-
-## ドキュメントの役割
-
-| ファイル | 役割 | 読み手 |
-|---|---|---|
-| `HANDOFF.md` | セッション引き継ぎ・現在地 | AI |
-| `PLAN.md` | 何を作るか・なぜ作るか | AI |
-| `SPEC.md` | 確定仕様。実装が参照する正本 | AI |
-| `TODO.md` | タスクと進捗 | AI |
-| `KNOWLEDGE.md` | 設計判断・ハマりどころ | AI |
-| `docs/` | 要件定義・アーキテクチャの解説 | 人間 |
-
-**同じ事実を AI 用と人間用の両方に書かない。** AI 用から人間用へリンクする。
+共通の決まり（始めに読む物・文書の役割・進め方・Git・個人情報）は `../CLAUDE.md`。自動で読まれる。ここには、このアプリだけの決まりを書く。
 
 ## 守ること
 
@@ -74,20 +52,9 @@
 
 ## Claude Code の設定
 
-共通のフック・スキル・エージェントは [apps-workflow プラグイン](https://github.com/n-yoshida-dev/claude-plugins)から来る（`.claude/settings.json` の `enabledPlugins`）。
-部品の一覧はプラグインの [README](https://github.com/n-yoshida-dev/claude-plugins/blob/main/plugins/apps-workflow/README.md) にあり、ここには写さない（写すと古くなる）。
-`enabledPlugins` に書くだけでは入らず、アプリごとに project スコープの install が要る（手順は `../app-template/SETUP.md` §2）。
-
 このリポジトリ固有の部品：
 
 | 種別 | 中身 | 出どころ |
 |---|---|---|
 | `pending-count.sh` | 未判定の学習ログの本数を起動時に提示（SessionStart。`skillmatrix pending --count`。`sources.local.json` が無ければ何も出さない） | このリポジトリ（`.claude/hooks/`） |
 | `/judge-log` | 学習ログを判定して `data/judgments/` に 1 ファイル書く。`prompts/judge.md` を読ませる入口だけで、基準は書かない | このリポジトリ（`.claude/skills/judge-log/`） |
-
-このアプリ固有のフック・スキルは `.claude/` に置く。固有のルールが増えたら `.claude/rules/` に切り出し、CLAUDE.md からはリンクだけにする。
-
-## 共通ルール
-
-自作プロダクト共通の開発ルール（技術スタック・Git運用・コーディング規則）は `../CLAUDE.md` にある。
-上位ディレクトリの CLAUDE.md は自動でロードされる。
