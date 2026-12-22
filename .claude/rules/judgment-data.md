@@ -2,7 +2,8 @@
 paths:
   - "data/**"
   - "prompts/**"
-  - "backend/internal/judgment/**"
+  - "backend/**"
+  - "frontend/src/**"
 ---
 
 # 習熟度・ロードマップ・判定のデータ

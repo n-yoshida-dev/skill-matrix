@@ -24,7 +24,7 @@
   GitHub のユーザー名（リポジトリの URL・Go のモジュールパス等。消せない）（`logs/decisions.md` 2026-09-27「公開向けの書き方」）
 - **`data/judgments/` は追記のみ、`data/state.json` は手で編集しない**（`recalc` が書く）。習熟度・ロードマップ・判定の決まりは `.claude/rules/judgment-data.md`
 - **棚上げしたコード（`SPEC.md` §10 の一覧）は消さない。** 計算・検査・棚上げ・DB テストの決まりは `.claude/rules/code.md`
-- この 2 本は、`data/`・`prompts/`・`backend/`・`frontend/` のファイルを Read・Edit・Write で触ると自動で読まれる。`sed` や CLI で書き換える前と、設計だけを話すときは、先に自分で読む
+- ファイルを Read・Edit・Write で触ると自動で読まれる。`judgment-data.md` は `data/`・`prompts/`・`backend/`・`frontend/src/`、`code.md` は `backend/`・`frontend/` を触ったとき。`sed` や CLI で書き換える前と、設計だけを話すときは、先に自分で読む
 
 ## 開発ダッシュボード
 
