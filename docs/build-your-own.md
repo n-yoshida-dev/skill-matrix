@@ -12,8 +12,8 @@
 
 | 画面 | URL |
 |---|---|
-| 見本（架空の学習者のデータ。この説明書で最初に作るのはこれと同じ画面） | https://n-yoshida-dev.github.io/skill-matrix/demo/ |
-| 作者の実物 | https://n-yoshida-dev.github.io/skill-matrix/ |
+| 見本（架空の学習者のデータ。この説明書で最初に作るのはこれと同じ画面） | https://skill-matrix.n-yoshida.dev/demo/ |
+| 作者の実物 | https://skill-matrix.n-yoshida.dev/ |
 
 画面は公開ビュー `#/`（分野ごとの要約・能力値チャート・項目のタイル・根拠）、学習パス `#/plan/path/<分野>`（依存順の一列とスキルツリー）、項目詳細 `#/plan/item/<項目キー>` の 3 つ。
 どれもビルド時に JSON を取り込んだ静的サイトで、サーバも DB もログインも無い。

@@ -7,8 +7,8 @@
 
 | 画面 | URL |
 |---|---|
-| 作者の実物 | https://n-yoshida-dev.github.io/skill-matrix/ |
-| 見本（架空の学習者のデータ） | https://n-yoshida-dev.github.io/skill-matrix/demo/ |
+| 作者の実物 | https://skill-matrix.n-yoshida.dev/ |
+| 見本（架空の学習者のデータ） | https://skill-matrix.n-yoshida.dev/demo/ |
 
 下の 2 枚は見本の画面。
 

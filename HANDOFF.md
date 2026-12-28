@@ -49,12 +49,12 @@ ChatGPT に渡す文章を求められたら、コードブロック 1 つでそ
 ## 1. 現在地
 
 - **フェーズ2.5（v1.5）は 2026-10-25 に「見本つきの再現ガイド」へ切り替えた**（Template での配布はやめて保留へ。`logs/decisions.md` 同日「外に出す形は…」）。
-  見本のデータ（架空の学習者。5 分野・22 項目）は `examples/demo/data/`（PR #126）。見本の画面は https://n-yoshida-dev.github.io/skill-matrix/demo/ （`feat/demo-site` の PR。このマージ後の状態で書いている）。
+  見本のデータ（架空の学習者。5 分野・22 項目）は `examples/demo/data/`（PR #126）。見本の画面は https://skill-matrix.n-yoshida.dev/demo/ （`feat/demo-site` の PR。このマージ後の状態で書いている）。
   見本の「今日」は 2026-10-25 に固定し、ヘッダの下に見本だと書いた 1 行を出す（`settings.json` の `site.fixedToday` / `site.notice`。KNOWLEDGE.md 2026-10-29）。
   AI 向けの説明書は `docs/build-your-own.md`（PR #132。説明書だけを読ませた Claude Code が空のフォルダで見本の画面のビルドまで通した。KNOWLEDGE.md 2026-11-03）。
   README を紹介向けに書き直し、`LICENSE`（MIT）を置いた（`docs/readme-license` の PR。このマージ後の状態で書いている）。**フェーズ2.5 はこれで全部完了。** Template 設定の頼みごと（旧 ops-dhj.5）は閉じた
 
-- **リリース済み**：https://n-yoshida-dev.github.io/skill-matrix/ （GitHub Pages。`main` への push ごとに `pages.yml` が公開する。push での公開も確かめた）。フェーズ1〜2c は全部完了。
+- **リリース済み**：https://skill-matrix.n-yoshida.dev/ （GitHub Pages。`main` への push ごとに `pages.yml` が公開する。push での公開も確かめた）。フェーズ1〜2c は全部完了。
   方針は「少しずつ改善する」（`logs/decisions.md` 2026-10-10）。**TODO のフェーズのタスクは全部完了**（79/79）。残りは確認待ちと保留だけ
 - **フェーズ2e（トップを 3 層に）は 3 本とも済み**：公開ビューの 3 層（PR #113）、「図で見る」の能力値チャート（PR #114）、作業ビューのダッシュボードを外し入口と見出しを「学習パス」に（`feat/plan-path-only` の PR。
   ダッシュボードは `features/plan/Dashboard.tsx` に棚上げ、SPEC §10.10。`/plan` は最初の分野の学習パスへ移る）。Claude が選んだ細部は KNOWLEDGE.md 2026-10-14 の 2 件と 2026-10-18
