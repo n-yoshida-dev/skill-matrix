@@ -69,7 +69,7 @@ v2「他人にも使わせる」で戻す（`SPEC.md` §10）。
 
 ## 技術的な方針
 
-`../CLAUDE.md` のデフォルトは React + TS + Vite / Go / PostgreSQL / サーバ通信は TanStack Query。
+作り手のアプリ共通のデフォルトは React + TS + Vite / Go / PostgreSQL / サーバ通信は TanStack Query。
 **このアプリはそこから次の点で外れる。**
 
 - **サーバと DB を持たない。** データはリポジトリ内の JSON（`data/`）。判定は Claude Code / ChatGPT が行い、
